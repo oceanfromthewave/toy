@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(npm *)",
+      "PowerShell($r = Invoke-WebRequest -Uri http://localhost:3000 -UseBasicParsing; \"Status: $\\($r.StatusCode\\)\"; \"Length: $\\($r.Content.Length\\)\"; if \\($r.Content -match 'HypeForge'\\) { \"✓ HypeForge title rendered\" } else { \"✗ title missing\" })",
+      "PowerShell(npm uninstall *)",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"https://api.upbit.com/v1/ticker?markets=KRW-USDT,KRW-BTC,KRW-MATIC\" -UseBasicParsing -TimeoutSec 15; \"OK $\\($r.StatusCode\\)\"; $r.Content.Substring\\(0, [Math]::Min\\(200, $r.Content.Length\\)\\) } catch { \"ERR: $\\($_.Exception.Message\\)\"; $_.Exception.Response.StatusCode; try { $rd = New-Object System.IO.StreamReader\\($_.Exception.Response.GetResponseStream\\(\\)\\); $rd.ReadToEnd\\(\\) } catch {} })",
+      "PowerShell(try { $r = Invoke-RestMethod -Uri \"https://api.binance.com/api/v3/ticker/price?symbol=POLUSDT\" -TimeoutSec 10; \"POLUSDT: $\\($r.price\\)\" } catch { \"ERR\" })",
+      "PowerShell($r = Invoke-WebRequest -Uri http://localhost:3000 -UseBasicParsing -TimeoutSec 15; \"HTTP $\\($r.StatusCode\\), len=$\\($r.Content.Length\\)\"; if \\($r.Content -match 'Kimchi Hunter'\\) { \"✓ Kimchi Hunter title rendered\" } else { \"✗ title missing\" }; if \\($r.Content -match '김치 프리미엄'\\) { \"✓ Korean copy rendered\" })",
+      "PowerShell(Get-Process *)",
+      "PowerShell($r = Invoke-WebRequest -Uri http://localhost:3000 -UseBasicParsing -TimeoutSec 15; \"HTTP $\\($r.StatusCode\\), len=$\\($r.Content.Length\\)\"; if \\($r.Content -match 'Arbitrage Terminal'\\) { \"✓ terminal title\" } else { \"✗\" }; if \\($r.Content -match 'JetBrains_Mono'\\) { \"✓ JetBrains Mono font loaded\" } elseif \\($r.Content -match 'jetbrains'\\) { \"✓ jetbrains font ref\" } else { \"no font ref in html \\(next/font is fine\\)\" }; if \\($r.Content -match 'premium board'\\) { \"✓ table header rendered\" })"
+    ]
+  }
+}
